@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ballo Services - Solutions Digitales</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", Arial, sans-serif;
+      background: #080b11;
+      color: #fff;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 50px;
+      background: rgba(10, 14, 20, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1c2330;
+    }
+    .navbar .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #00eaff;
+      text-shadow: 0 0 10px #00eaff;
+    }
+    .navbar a {
+      color: #d9d9d9;
+      margin-left: 25px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .navbar a:hover {
+      color: #00eaff;
+    }
+
+    /* TITRE PRINCIPAL */
+    .section-title {
+      text-align: center;
+      margin-top: 60px;
+      font-size: 48px;
+      font-weight: 700;
+    }
+    .section-title span {
+      color: #00eaff;
+      text-shadow: 0 0 15px #00eaff;
+    }
+
+    /* SERVICES GRID */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 50px;
+    }
+
+    /* CARDS */
+    .card {
+      background: #0e131a;
+      padding: 30px;
+      border-radius: 18px;
+      border: 1px solid #1f2a3a;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(0, 234, 255, 0.25);
+    }
+    .card h3 {
+      color: #00eaff;
+      font-size: 22px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card ul li {
+      margin: 10px 0;
+      color: #c8c8c8;
+    }
+
+    /* BOUTON DE VISITE */
+    .card .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #00eaff;
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .card .btn:hover {
+      background: #00b3cc;
+    }
+
+    /* CHAT BUBBLE */
+    .chat-toggle {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: #00eaff;
+      border: none;
+      cursor: pointer;
+      font-size: 28px;
+      box-shadow: 0 0 15px #00eaff;
+    }
+
+    .chatbox {
+      position: fixed;
+      right: 25px;
+      bottom: 100px;
+      width: 320px;
+      background: #0e131a;
+      border: 1px solid #1f2a3a;
+      border-radius: 15px;
+      padding: 15px;
+      display: none;
+      box-shadow: 0 0 20px rgba(0, 234, 255, 0.3);
+    }
+
+    textarea {
+      width: 100%;
+      height: 90px;
+      background: #121820;
+      border: 1px solid #1f2a3a;
+      border-radius: 10px;
+      color: white;
+      padding: 10px;
+      resize: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="logo"><strong>Ballo Services</strong></div>
+    <div>
+      <a href="#home">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- SECTION HERO ANIMÉE -->
+  <section id="home" class="hero" style="padding:120px 40px; text-align:center;">
+    <h1 style="font-size:60px; font-weight:800; text-shadow:0 0 20px #00eaff;">
+      Transformons Votre Vision en Réalité Digitale
+    </h1>
+    <p style="max-width:700px; margin:20px auto; color:#c9c9c9; font-size:18px;">
+      Ballo Services est une agence digitale spécialisée dans la conception web, le design graphique,
+      l'impression professionnelle et le marketing digital. Nous donnons vie à vos projets avec créativité et technologie.
+    </p>
+  </section>
+
+  <!-- SCRIPT EFFET D'ÉCRITURE -->
+  <script>
+    const title = document.querySelector('.hero h1');
+    let txt = title.innerHTML;
+    let i = 0;
+    title.innerHTML = '';
+    function typeEffect() {
+      if (i < txt.length) {
+        title.innerHTML += txt.charAt(i);
+        i++;
+        setTimeout(typeEffect, 30);
+      }
+    }
+    typeEffect();
+  </script>
+
+  <!-- SERVICES -->
+  <h1 class="section-title">Nos <span>Services</span></h1>
+  <section id="services" class="services">
+    <div class="card">
+      <h3>Conception Web</h3>
+      <ul>
+        <li>Site vitrine moderne</li>
+        <li>Site e-commerce complet</li>
+        <li>Applications web personnalisées</li>
+        <li>Hébergement & maintenance</li>
+      </ul>
+      <a class="btn" href="#pricing">Voir les tarifs</a>
+    </div>
+
+    <div class="card">
+      <h3>Design & Branding</h3>
+      <ul>
+        <li>Logo professionnel</li>
+        <li>Identité visuelle complète</li>
+        <li>Flyers & Affiches pro</li>
+        <li>Packaging & Calligraphie</li>
+      </ul>
+      <a class="btn" href="#pricing">Voir les tarifs</a>
+    </div>
+
+    <div class="card">
+      <h3>Impression Pro</h3>
+      <ul>
+        <li>T-shirts personnalisés</li>
+        <li>Cartes de visite premium</li>
+        <li>Bannières & Bâches publicitaires</li>
+        <li>Étiquettes & Stickers</li>
+      </ul>
+      <a class="btn" href="#pricing">Voir les tarifs</a>
+    </div>
+
+    <div class="card">
+      <h3>Marketing Digital</h3>
+      <ul>
+        <li>Création et gestion de pages</li>
+        <li>Publicité en ligne ciblée</li>
+        <li>Stratégie digitale</li>
+        <li>Création de contenu</li>
+      </ul>
+      <a class="btn" href="#pricing">Voir les tarifs</a>
+    </div>
+  </section>
+
+  <!-- TARIFS DÉTAILLÉS -->
+  <h1 class="section-title" id="pricing">Tarifs <span>Détaillés</span></h1>
+  <section class="services" style="padding-bottom:120px;">
+
+    <div class="card">
+      <h3>Conception Web — Tarifs</h3>
+      <ul>
+        <li>Site vitrine : <strong>50 000 FCFA</strong></li>
+        <li>Site e-commerce : <strong>120 000 FCFA</strong></li>
+        <li>Site institutionnel : <strong>70 000 FCFA</strong></li>
+        <li>Application web : <strong>Sur devis</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Design & Branding — Tarifs</h3>
+      <ul>
+        <li>Logo professionnel : <strong>20 000 FCFA</strong></li>
+        <li>Charte graphique complète : <strong>25 000 FCFA</strong></li>
+        <li>Flyers : <strong>5 000 FCFA</strong></li>
+        <li>Affiches : <strong>8 000 FCFA</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Impression — Tarifs</h3>
+      <ul>
+        <li>100 Cartes de visite : <strong>5 000 FCFA</strong></li>
+        <li>T-shirt personnalisé : <strong>3 500 FCFA</strong></li>
+        <li>Bâche publicitaire : <strong>Sur devis</strong></li>
+        <li>Étiquettes autocollantes : <strong>Sur devis</strong></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>Marketing Digital — Tarifs</h3>
+      <ul>
+        <li>Gestion page Facebook : <strong>30 000 FCFA/mois</strong></li>
+        <li>Campagne sponsorisée : <strong>Sur devis</strong></li>
+        <li>Création vidéo promo : <strong>15 000 FCFA</strong></li>
+        <li>Création contenu : <strong>10 000 FCFA</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- BOUTON CHAT -->
+  <button class="chat-toggle" onclick="toggleChat()">💬</button>
+
+  <div class="chatbox" id="chatbox">
+    <p><strong>Chat Support</strong></p>
+    <textarea placeholder="Écrivez votre message..."></textarea>
+    <button style="margin-top:10px; padding:8px 12px; border:none; background:#00eaff; color:#000; border-radius:6px; font-weight:bold; width:100%; cursor:pointer;">Envoyer</button>
+  </div>
+
+  <script>
+    function toggleChat() {
+      let chat = document.getElementById('chatbox');
+      chat.style.display = chat.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+
+  
+  <!-- SECTION DEVIS INTERACTIF -->
+  <section id="devis" style="padding:120px 40px;">
+    <h1 class="section-title">Faites Votre <span>Devis</span></h1>
+    <div style="display:flex; gap:40px; flex-wrap:wrap; justify-content:center;">
+
+      <!-- LISTE SERVICES -->
+      <div style="flex:1; min-width:380px; border:1px solid #00eaff; padding:30px; border-radius:14px;">
+        <h2>Sélectionnez vos services</h2>
+        <div id="service-list"></div>
+      </div>
+
+      <!-- FORMULAIRE DEVIS -->
+      <div style="flex:1; min-width:350px; border:1px solid #9b00ff; padding:30px; border-radius:14px;">
+        <h2>Votre Devis</h2>
+        <input id="name" placeholder="Votre nom" style="width:100%; padding:12px; margin-bottom:15px; border-radius:8px;">
+        <textarea id="desc" placeholder="Décrivez brièvement votre projet..." style="width:100%; padding:12px; height:120px; border-radius:8px;"></textarea>
+
+        <p>Sous-total : <strong id="subtotal">0 FCFA</strong></p>
+        <h3>Total estimé : <span id="total" style="color:#00eaff;">0 FCFA</span></h3>
+
+        <button style="padding:14px; width:100%; border-radius:10px; border:none; background:linear-gradient(90deg,#00eaff,#9b00ff); font-weight:bold; cursor:pointer;">
+          Envoyer via WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const services = [
+      {name:'Logo professionnel', price:50000},
+      {name:'Flyer / Affiche', price:15000},
+      {name:'T-shirt personnalisé', price:5000},
+      {name:'Étiquettes (100 pcs)', price:20000},
+      {name:'Site web vitrine', price:200000},
+      {name:'Charte graphique', price:100000},
+      {name:'Carte de visite (100 pcs)', price:25000},
+      {name:'Bâche publicitaire (m²)', price:15000},
+      {name:'Cachet professionnel', price:10000},
+      {name:'Site e-commerce', price:400000},
+      {name:'Installation caméra', price:75000},
+      {name:'Gestion réseaux sociaux (mois)', price:100000}
+    ];
+
+    let list = document.getElementById('service-list');
+    let subtotal = 0;
+
+    services.forEach((s, i) => {
+      list.innerHTML += `
+        <label style='display:block; padding:12px; border:1px solid #222; margin:8px 0; border-radius:8px; cursor:pointer;'>
+          <input type="checkbox" value="${s.price}" onchange="calc()"> ${s.name}
+          <span style='float:right;'>${s.price} FCFA</span>
+        </label>`;
+    });
+
+    function calc() {
+      let checks = document.querySelectorAll('#service-list input:checked');
+      subtotal = 0;
+      checks.forEach(c => subtotal += parseInt(c.value));
+      document.getElementById('subtotal').innerText = subtotal + ' FCFA';
+      document.getElementById('total').innerText = subtotal + ' FCFA';
+    }
+  </script>
+
+  <!-- AVIS CLIENTS -->
+  <section id="avis" style="padding:100px 40px; text-align:center;">
+    <h1 class="section-title"><span>Avis</span> des Clients</h1>
+    <div id="reviews" style="max-width:800px; margin:auto;"></div>
+
+    <h3>Donnez Votre Avis</h3>
+    <input id="reviewer" placeholder="Votre nom" style="padding:12px; width:100%; max-width:500px; margin-bottom:10px; border-radius:8px;"><br>
+    <textarea id="reviewText" placeholder="Votre expérience..." style="padding:12px; width:100%; max-width:500px; height:120px; border-radius:8px;"></textarea><br>
+    <label>Note : </label>
+    <select id="stars" style="padding:10px; border-radius:8px;">
+      <option value="1">⭐</option>
+      <option value="2">⭐⭐</option>
+      <option value="3">⭐⭐⭐</option>
+      <option value="4">⭐⭐⭐⭐</option>
+      <option value="5">⭐⭐⭐⭐⭐</option>
+    </select>
+    <br><br>
+    <button onclick="addReview()" style="padding:14px 22px; border:none; background:#00eaff; border-radius:10px; cursor:pointer; font-weight:bold;">Publier</button>
+  </section>
+
+  <script>
+    function addReview() {
+      let name = document.getElementById('reviewer').value;
+      let text = document.getElementById('reviewText').value;
+      let stars = document.getElementById('stars').value;
+      if (!name || !text) return alert('Veuillez remplir tous les champs.');
+
+      let reviewDiv = document.getElementById('reviews');
+      reviewDiv.innerHTML += `
+        <div style='padding:20px; background:#111; border:1px solid #222; margin:15px 0; border-radius:10px;'>
+          <h3>${name}</h3>
+          <p>${'⭐'.repeat(stars)}</p>
+          <p>${text}</p>
+        </div>`;
+
+      reviewer.value = '';
+      reviewText.value = '';
+    }
+  </script>
+
+  <!-- FOOTER -->
+  <footer style="padding:60px 40px; background:#050505; border-top:1px solid #111; margin-top:100px;">
+    <div style="display:flex; flex-wrap:wrap; gap:50px; justify-content:center;">
+
+      <div>
+        <h3>Contact</h3>
+        <p>📞 +223 75137083</p>
+        <p>📧 moussachackaballo@gmail.com</p>
+        <p>📍 Banconi Razel</p>
+      </div>
+
+      <div>
+        <h3>Réseaux sociaux</h3>
+        <p>📘 Facebook</p>
+        <p>🎵 TikTok</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
